@@ -3,273 +3,279 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>View Boston | High-Intent CPS Landing Page</title>
+  <title>View Boston | Ticket Guide</title>
   <style>
     :root {
-      --bg: #071225;
-      --panel: rgba(10, 28, 54, 0.78);
-      --panel-strong: #0f2548;
-      --text: #f8f4eb;
-      --muted: #c2d0e3;
-      --line: rgba(214, 226, 243, 0.16);
-      --accent: #ffb14d;
-      --accent-2: #73d5ff;
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      --radius-lg: 28px;
-      --radius-md: 20px;
-      --radius-sm: 14px;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef4fb;
+      --ink: #132238;
+      --muted: #5b6f87;
+      --line: #d9e3f0;
+      --brand: #0a74ff;
+      --accent: #ff9b3d;
+      --accent-soft: #fff4e8;
+      --success: #1d8759;
+      --shadow: 0 20px 44px rgba(18, 42, 76, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
       --max: 1180px;
-      --heading: "Franklin Gothic Medium", "Arial Narrow", "Trebuchet MS", sans-serif;
-      --body: "Trebuchet MS", "Lucida Sans Unicode", sans-serif;
+      --heading: "Gill Sans", "Trebuchet MS", sans-serif;
+      --body: "Trebuchet MS", "Segoe UI", sans-serif;
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      min-height: 100vh;
-      color: var(--text);
+      color: var(--ink);
       font-family: var(--body);
       background:
-        radial-gradient(circle at 15% 20%, rgba(255, 171, 77, 0.22), transparent 26%),
-        radial-gradient(circle at 85% 12%, rgba(115, 213, 255, 0.22), transparent 24%),
-        linear-gradient(180deg, #091223 0%, #071021 36%, #0a1830 100%);
+        radial-gradient(circle at top left, rgba(10, 116, 255, 0.08), transparent 24%),
+        linear-gradient(180deg, #f7faff 0%, var(--bg) 100%);
       line-height: 1.6;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: auto 0 0 0;
-      height: 34vh;
-      pointer-events: none;
-      background:
-        linear-gradient(180deg, transparent, rgba(2, 5, 12, 0.58)),
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.06) 0 2px,
-          transparent 2px 34px
-        );
-      mask:
-        linear-gradient(180deg, transparent 0, #000 55%);
-      opacity: 0.5;
-    }
-
     a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
 
     .wrap {
       width: min(var(--max), calc(100% - 32px));
       margin: 0 auto;
     }
 
-    .eyebrow,
-    .mini-label {
-      letter-spacing: 0.18em;
+    .eyebrow {
+      display: inline-block;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      font-size: 0.77rem;
-      color: var(--accent-2);
-    }
-
-    .hero {
-      padding: 32px 0 88px;
-      position: relative;
-      overflow: hidden;
+      font-size: 0.78rem;
+      color: var(--brand);
+      font-weight: 700;
     }
 
     .topbar {
+      padding: 22px 0 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      padding: 10px 0 36px;
     }
 
     .brand {
       font-family: var(--heading);
-      font-size: 1.05rem;
+      font-size: 1rem;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
-    .meta-pill {
+    .top-note {
       padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--line);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      font-size: 0.88rem;
       color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hero {
+      padding-bottom: 64px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 26px;
-      align-items: stretch;
+      grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+      gap: 24px;
+      align-items: start;
     }
 
-    .hero-copy,
-    .hero-card,
-    .section-card,
-    .faq-card,
-    .sticky-card {
-      backdrop-filter: blur(18px);
+    .hero-main {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
       box-shadow: var(--shadow);
     }
 
-    .hero-copy {
-      padding: 32px;
-      border-radius: var(--radius-lg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background:
-        linear-gradient(145deg, rgba(17, 33, 62, 0.96), rgba(9, 22, 43, 0.76)),
-        radial-gradient(circle at top right, rgba(255, 177, 77, 0.18), transparent 36%);
+    .hero-image-shell {
       position: relative;
-      isolation: isolate;
+      min-height: 380px;
+      background: #dce6f2;
     }
 
-    .hero-copy::after {
-      content: "";
+    .hero-image-shell img {
       position: absolute;
-      inset: auto 24px 20px auto;
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 177, 77, 0.28), transparent 65%);
-      filter: blur(16px);
-      z-index: -1;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-badge-row {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-badge {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(11, 22, 40, 0.74);
+      color: #fff;
+      backdrop-filter: blur(12px);
+      font-size: 0.86rem;
+    }
+
+    .hero-copy {
+      padding: 28px;
     }
 
     h1, h2, h3 {
-      font-family: var(--heading);
-      line-height: 1.05;
       margin: 0;
+      font-family: var(--heading);
+      line-height: 1.06;
     }
 
     h1 {
-      margin-top: 16px;
-      font-size: clamp(2.6rem, 5vw, 5.4rem);
+      margin-top: 12px;
+      font-size: clamp(2.6rem, 5vw, 4.7rem);
       max-width: 11ch;
     }
 
-    .lead {
-      margin: 18px 0 24px;
-      max-width: 60ch;
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      max-width: 12ch;
+    }
+
+    p {
+      margin: 0;
       color: var(--muted);
+    }
+
+    .lead {
+      margin-top: 16px;
+      max-width: 58ch;
       font-size: 1.05rem;
     }
 
-    .chip-row,
-    .info-grid,
-    .ticket-grid,
-    .timing-grid,
-    .persona-grid,
-    .faq-grid {
-      display: grid;
-      gap: 14px;
+    .trust-row {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .chip-row {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      margin: 28px 0;
-    }
-
-    .chip {
-      border-radius: var(--radius-md);
-      padding: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .chip strong {
-      display: block;
-      font-family: var(--heading);
-      font-size: 1.3rem;
-      margin-bottom: 4px;
+    .trust-pill {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 0.9rem;
+      border: 1px solid var(--line);
     }
 
     .cta-row {
+      margin-top: 24px;
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
     }
 
     .button {
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 54px;
-      padding: 0 24px;
-      border-radius: 999px;
-      font-family: var(--heading);
-      letter-spacing: 0.05em;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      border: 1px solid transparent;
+      transition: transform 180ms ease, box-shadow 180ms ease;
       cursor: pointer;
-      border: 0;
     }
 
     .button:hover,
-    .button:focus-visible {
-      transform: translateY(-2px);
-    }
+    .button:focus-visible { transform: translateY(-2px); }
 
     .button-primary {
-      background: linear-gradient(135deg, var(--accent), #ff8b3d);
-      color: #0f172a;
-      box-shadow: 0 18px 36px rgba(255, 141, 61, 0.28);
+      background: linear-gradient(135deg, var(--brand), #0953c6);
+      color: #fff;
+      box-shadow: 0 16px 28px rgba(10, 116, 255, 0.18);
     }
 
     .button-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--line);
     }
 
-    .microcopy {
-      color: var(--muted);
-      font-size: 0.94rem;
+    .booking-card,
+    .strip-card,
+    .gallery-card,
+    .info-card,
+    .faq-card,
+    .sticky-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
     }
 
-    .hero-card {
-      padding: 28px;
-      border-radius: var(--radius-lg);
-      background:
-        linear-gradient(180deg, rgba(10, 25, 45, 0.9), rgba(7, 17, 34, 0.88)),
-        radial-gradient(circle at top, rgba(115, 213, 255, 0.16), transparent 42%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: grid;
-      gap: 18px;
-      align-content: start;
+    .booking-card {
+      padding: 22px;
+      position: sticky;
+      top: 18px;
     }
 
-    .scoreboard {
-      display: grid;
-      gap: 12px;
+    .booking-card img {
+      border-radius: 16px;
+      margin-top: 16px;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
     }
 
-    .score-row {
+    .price-strip {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--muted);
+      gap: 12px;
+      padding: 12px 14px;
+      margin: 18px 0;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      color: var(--ink);
+      border: 1px solid #ffd8ac;
     }
 
-    .score-row:last-child { border-bottom: 0; }
-
-    .score-row strong {
-      color: var(--text);
+    .price-strip strong {
       font-family: var(--heading);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-size: 1.55rem;
+      color: #1d2d45;
+    }
+
+    .feature-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .feature-list li::before {
+      content: "•";
+      color: var(--accent);
+      margin-right: 10px;
     }
 
     section {
-      padding: 0 0 76px;
+      padding-bottom: 68px;
     }
 
     .section-head {
@@ -277,179 +283,161 @@
       justify-content: space-between;
       align-items: end;
       gap: 18px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .section-head p {
-      margin: 10px 0 0;
-      max-width: 58ch;
+      max-width: 55ch;
+    }
+
+    .strip-grid,
+    .reasons-grid,
+    .ticket-grid,
+    .facts-grid,
+    .faq-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .strip-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .strip-card {
+      padding: 18px;
+    }
+
+    .strip-card strong,
+    .info-card strong {
+      display: block;
+      color: var(--ink);
+      font-family: var(--heading);
+      margin-bottom: 6px;
+      font-size: 1.15rem;
+    }
+
+    .gallery-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+
+    .gallery-primary,
+    .gallery-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .gallery-card {
+      overflow: hidden;
+    }
+
+    .gallery-card img {
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 16 / 10;
+    }
+
+    .gallery-stack .gallery-card img {
+      aspect-ratio: 16 / 9;
+    }
+
+    .gallery-caption {
+      padding: 14px 16px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
       color: var(--muted);
+      font-size: 0.94rem;
     }
 
-    h2 {
-      font-size: clamp(2rem, 3vw, 3rem);
-      max-width: 12ch;
-    }
-
-    .info-grid,
-    .timing-grid,
-    .persona-grid,
+    .reasons-grid,
+    .facts-grid,
     .faq-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .section-card,
-    .faq-card {
-      padding: 24px;
-      border-radius: var(--radius-md);
-      background: var(--panel);
-      border: 1px solid var(--line);
-      transform: translateY(18px);
-      opacity: 0;
-      animation: rise 0.7s ease forwards;
-    }
-
-    .section-card:nth-child(2),
-    .faq-card:nth-child(2) { animation-delay: 0.08s; }
-    .section-card:nth-child(3),
-    .faq-card:nth-child(3) { animation-delay: 0.16s; }
-    .section-card:nth-child(4),
-    .faq-card:nth-child(4) { animation-delay: 0.24s; }
-
-    @keyframes rise {
-      to {
-        transform: translateY(0);
-        opacity: 1;
-      }
-    }
-
-    .section-card h3,
-    .faq-card h3 {
-      font-size: 1.28rem;
-      margin-bottom: 12px;
-    }
-
-    .section-card p,
-    .faq-card p,
-    .faq-card li {
-      color: var(--muted);
-      margin: 0;
     }
 
     .ticket-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    .info-card,
+    .faq-card {
+      padding: 22px;
+    }
+
     .ticket-card {
-      padding: 24px;
+      padding: 22px;
+      border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      background: linear-gradient(180deg, rgba(16, 34, 63, 0.92), rgba(7, 17, 34, 0.92));
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      position: relative;
-      overflow: hidden;
-      transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+      background: #fff;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease;
     }
 
     .ticket-card.active {
-      border-color: rgba(255, 177, 77, 0.82);
-      transform: translateY(-4px);
-      background: linear-gradient(180deg, rgba(33, 51, 79, 0.96), rgba(10, 22, 43, 0.98));
+      border-color: var(--brand);
+      transform: translateY(-3px);
     }
 
-    .ticket-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto auto 0;
-      width: 100%;
-      height: 4px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      opacity: 0.82;
-    }
-
-    .ticket-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: start;
-      gap: 14px;
-    }
-
-    .ticket-badge {
-      padding: 8px 12px;
+    .ticket-card small {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 8px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      background: var(--surface-soft);
+      color: var(--brand);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--accent-2);
+      font-size: 0.72rem;
+      font-weight: 700;
     }
 
     .ticket-note {
-      margin-top: 14px;
+      margin-top: 12px;
+      font-size: 0.96rem;
+    }
+
+    .ticket-card ul {
+      margin: 14px 0 0;
+      padding-left: 18px;
       color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .ticket-list {
-      margin: 18px 0 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 10px;
-    }
-
-    .ticket-list li::before {
-      content: "•";
-      color: var(--accent);
-      margin-right: 10px;
-    }
-
-    .timing-card strong,
-    .persona-card strong {
-      display: block;
-      margin-bottom: 8px;
-      font-family: var(--heading);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
     }
 
     details {
-      border-radius: var(--radius-md);
       border: 1px solid var(--line);
-      background: var(--panel);
-      padding: 18px 20px;
+      border-radius: 16px;
+      background: #fff;
+      padding: 16px 18px;
     }
 
     summary {
+      list-style: none;
       cursor: pointer;
       font-family: var(--heading);
       font-size: 1.02rem;
-      list-style: none;
+      color: var(--ink);
     }
 
     summary::-webkit-details-marker { display: none; }
 
-    details p {
-      margin: 12px 0 0;
-      color: var(--muted);
-    }
+    details p { margin-top: 12px; }
 
-    .cta-band {
-      padding: 28px;
-      border-radius: var(--radius-lg);
-      background:
-        linear-gradient(135deg, rgba(255, 177, 77, 0.16), rgba(115, 213, 255, 0.16)),
-        rgba(12, 24, 42, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .closing-card {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 20px;
+      gap: 18px;
       align-items: center;
+      padding: 26px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #0e65da, #0b3d88);
+      color: #fff;
+      box-shadow: 0 24px 44px rgba(12, 67, 147, 0.28);
     }
 
-    .cta-band p {
-      margin: 10px 0 0;
-      color: var(--muted);
+    .closing-card p {
+      color: rgba(255, 255, 255, 0.84);
+      margin-top: 10px;
       max-width: 54ch;
     }
 
@@ -458,37 +446,49 @@
       left: 50%;
       bottom: 16px;
       transform: translateX(-50%);
-      width: min(960px, calc(100% - 20px));
+      width: min(940px, calc(100% - 20px));
       z-index: 30;
     }
 
     .sticky-card {
+      padding: 12px 14px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 18px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(6, 13, 26, 0.92);
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .sticky-copy {
+    .sticky-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       min-width: 0;
+    }
+
+    .sticky-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex: 0 0 auto;
+      background: #dce6f2;
+    }
+
+    .sticky-thumb img {
+      height: 100%;
+      object-fit: cover;
     }
 
     .sticky-copy strong {
       display: block;
       font-family: var(--heading);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      font-size: 0.94rem;
+      color: var(--ink);
     }
 
     .sticky-copy span {
       display: block;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -496,51 +496,42 @@
 
     @media (max-width: 980px) {
       .hero-grid,
-      .cta-band,
-      .info-grid,
+      .gallery-wrap,
+      .closing-card,
+      .strip-grid,
+      .reasons-grid,
       .ticket-grid,
-      .timing-grid,
-      .persona-grid,
+      .facts-grid,
       .faq-grid {
         grid-template-columns: 1fr;
       }
 
-      .section-head {
-        align-items: start;
-      }
-
-      .chip-row {
-        grid-template-columns: 1fr;
-      }
+      .booking-card { position: static; }
+      .section-head { align-items: start; }
     }
 
     @media (max-width: 720px) {
-      .hero { padding-bottom: 104px; }
-      .hero-copy,
-      .hero-card,
-      .section-card,
-      .faq-card,
-      .cta-band {
-        padding: 22px;
-      }
-
       .topbar {
-        align-items: start;
         flex-direction: column;
+        align-items: start;
       }
 
+      .hero-copy,
+      .booking-card,
+      .info-card,
+      .faq-card,
+      .strip-card,
+      .closing-card {
+        padding: 20px;
+      }
+
+      .cta-row,
       .sticky-card {
         flex-direction: column;
         align-items: stretch;
       }
 
-      .button {
-        width: 100%;
-      }
-
-      .cta-row {
-        align-items: stretch;
-      }
+      .button { width: 100%; }
     }
   </style>
 </head>
@@ -549,61 +540,62 @@
     <div class="wrap">
       <div class="topbar">
         <div class="brand">View Boston Ticket Guide</div>
-        <div class="meta-pill">Built for high-intent attraction traffic</div>
+        <div class="top-note">Designed like a modern ticketing page, but focused on one clean booking decision.</div>
       </div>
 
       <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">Boston skyline booking page</div>
-          <h1>See Boston from the moment the city starts glowing.</h1>
-          <p class="lead">
-            If you already know you want the skyline, the only real questions are when to go and which ticket
-            gets you there with the least friction. This page strips that decision down so you can book fast.
-          </p>
-
-          <div class="chip-row">
-            <div class="chip">
-              <strong>360°</strong>
-              Full-city observation experience from the Prudential Tower.
-            </div>
-            <div class="chip">
-              <strong>Open Daily</strong>
-              Official hours currently list 10:00 AM to 10:00 PM, last entry 9:15 PM.
-            </div>
-            <div class="chip">
-              <strong>Indoor + Outdoor</strong>
-              Easy sell for first-time visitors who want more than one quick photo stop.
+        <article class="hero-main">
+          <div class="hero-image-shell">
+            <img id="heroImage" alt="">
+            <div class="hero-badge-row">
+              <div class="hero-badge">Indoor + outdoor decks</div>
+              <div class="hero-badge">Stratus rooftop bar</div>
+              <div class="hero-badge">Timed-entry ticketing</div>
             </div>
           </div>
-
-          <div class="cta-row">
-            <a class="button button-primary" data-aff-link href="#">Book View Boston</a>
-            <a class="button button-secondary" href="#ticket-simplifier">Pick the right ticket</a>
-          </div>
-          <p class="microcopy" id="heroSelectionNote">Recommended start: the simplest first-visit option with the least decision fatigue.</p>
-        </div>
-
-        <aside class="hero-card">
-          <div class="mini-label">Why this converts</div>
-          <h2 style="max-width:none;">One destination. One decision. One clear next step.</h2>
-          <div class="scoreboard">
-            <div class="score-row">
-              <strong>Best fit for</strong>
-              <span>Boston skyline, observation deck, sunset view, city pass traffic</span>
+          <div class="hero-copy">
+            <div class="eyebrow">Boston observation deck pre-sell</div>
+            <h1>Book the skyline before it turns into another tab you never reopen.</h1>
+            <p class="lead">
+              Search-driven attraction traffic converts best when the page feels like a smart ticket guide, not a mood
+              board. So this version makes the decision short: what kind of visit do you want, which ticket is the
+              easiest fit, and why this stop earns the click.
+            </p>
+            <div class="trust-row">
+              <div class="trust-pill">360° skyline views</div>
+              <div class="trust-pill">Official ticket page currently shows 10 AM - 10 PM hours</div>
+              <div class="trust-pill">Family pack and CityPASS upsell paths</div>
             </div>
-            <div class="score-row">
-              <strong>What helps</strong>
-              <span>Simple ticket choices, date-night appeal, family bundle angle</span>
-            </div>
-            <div class="score-row">
-              <strong>Official hooks</strong>
-              <span>Stratus rooftop bar, indoor/outdoor decks, CityPASS, family pack</span>
-            </div>
-            <div class="score-row">
-              <strong>Decision shortcut</strong>
-              <span>Choose your moment first. Ticket second. Everything else gets easier.</span>
+            <div class="cta-row">
+              <a class="button button-primary" data-aff-link href="#">Book View Boston</a>
+              <a class="button button-secondary" href="#ticket-grid">Choose a ticket path</a>
             </div>
           </div>
+        </article>
+
+        <aside class="booking-card">
+          <div class="eyebrow">Most practical first click</div>
+          <h2 style="max-width:none;">General Admission keeps the yes simple.</h2>
+          <img id="bookingImage" alt="">
+          <div class="price-strip">
+            <div>
+              <strong>Best fit</strong>
+              <p>First-time Boston visitors</p>
+            </div>
+            <div style="text-align:right;">
+              <strong>Why</strong>
+              <p>Less friction than bundles or date-night upsells</p>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li>Access to indoor and outdoor observation decks</li>
+            <li>Strong angle for couples, families, and short-stay travelers</li>
+            <li>Easy to layer with official family-pack or CityPASS messaging later</li>
+          </ul>
+          <div class="cta-row" style="margin-top:18px;">
+            <a class="button button-primary" data-aff-link href="#">See ticket options</a>
+          </div>
+          <p style="margin-top:12px;">Current official ticket pages also mention a booking fee and additional upgrade paths, so the landing page should simplify before handing off.</p>
         </aside>
       </div>
     </div>
@@ -613,101 +605,108 @@
     <section>
       <div class="section-head">
         <div>
-          <div class="eyebrow">Why it's worth it</div>
-          <h2>Why this is easier to sell than a generic attraction page.</h2>
+          <div class="eyebrow">Why this page shape works</div>
+          <h2>It feels more like a high-intent ticket page than a generic travel landing page.</h2>
         </div>
         <p>
-          The official site already gives you the right raw material. The real conversion lift comes from reframing it
-          around one emotional outcome: a better Boston moment with less guesswork.
+          The layout takes cues from Headout and Tiqets: image-first hero, visible decision aid, compact selling points,
+          and a handoff card that feels close to checkout without pretending to be checkout.
         </p>
       </div>
-
-      <div class="info-grid">
-        <article class="section-card">
-          <h3>Indoor and outdoor viewpoints</h3>
-          <p>
-            This is not just a quick elevator ride and exit. The official ticketing flow highlights indoor and outdoor
-            observation decks plus immersive experiences, which makes the experience feel more complete.
-          </p>
+      <div class="strip-grid">
+        <article class="strip-card">
+          <strong>Short path</strong>
+          <p>Visitors usually want one attraction, one date range, and one clear ticket suggestion.</p>
         </article>
-        <article class="section-card">
-          <h3>Easy upgrade path</h3>
-          <p>
-            Buyers can keep it simple with General Admission or choose a stronger "yes" with Sips &amp; Sights or a
-            family-value angle. That gives the page a clean upsell ladder without overwhelming the user.
-          </p>
+        <article class="strip-card">
+          <strong>Better urgency</strong>
+          <p>Skyline, sunset, and date-night framing naturally create “book it now” energy.</p>
         </article>
-        <article class="section-card">
-          <h3>Strong occasion appeal</h3>
-          <p>
-            Date night, first trip to Boston, visiting friends, family outing, or a late-day reset before dinner all
-            make immediate sense. That is exactly the kind of decision compression paid traffic needs.
-          </p>
+        <article class="strip-card">
+          <strong>Less comparison drag</strong>
+          <p>Unlike a broad marketplace page, this format keeps the visitor from bouncing into dozens of alternatives.</p>
+        </article>
+        <article class="strip-card">
+          <strong>Stronger handoff</strong>
+          <p>Booking-style cards and real venue images make the click feel closer to an actual ticket purchase.</p>
         </article>
       </div>
     </section>
 
-    <section id="ticket-simplifier">
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Experience Gallery</div>
+          <h2>Real service imagery does most of the persuasion for you.</h2>
+        </div>
+        <p>
+          Instead of decorative gradients, this version leans on actual venue and ticket-page photography to make the
+          experience legible at a glance.
+        </p>
+      </div>
+      <div class="gallery-wrap">
+        <div class="gallery-primary">
+          <article class="gallery-card">
+            <img id="galleryOne" loading="lazy" alt="">
+            <div class="gallery-caption">The observation experience sells best when users can instantly picture the skyline, scale, and polished venue feel.</div>
+          </article>
+        </div>
+        <div class="gallery-stack">
+          <article class="gallery-card">
+            <img id="galleryTwo" loading="lazy" alt="">
+            <div class="gallery-caption">Ticket-page photography reinforces that this is a real, bookable service rather than a vague attraction idea.</div>
+          </article>
+          <article class="gallery-card">
+            <img id="galleryThree" loading="lazy" alt="">
+            <div class="gallery-caption">Date-night and family-use imagery widen appeal without making the page feel broad or unfocused.</div>
+          </article>
+          <article class="gallery-card">
+            <img id="galleryFour" loading="lazy" alt="">
+            <div class="gallery-caption">Use the city-view angle to anchor why the venue is worth paying for in the first place.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ticket-grid">
       <div class="section-head">
         <div>
           <div class="eyebrow">Ticket Simplifier</div>
-          <h2>Pick the version that matches the kind of visit you actually want.</h2>
+          <h2>Let the user choose by visit style, not by ticket jargon.</h2>
         </div>
         <p>
-          Instead of pushing every offer equally, start the visitor at the option that best matches their intent. Tap a
-          card to update the recommendation language across the page.
+          These cards turn a ticketing list into a conversion decision. Click one to update the sticky recommendation at the bottom.
         </p>
       </div>
-
       <div class="ticket-grid">
-        <article class="ticket-card active" data-ticket-card data-ticket-name="General Admission" data-ticket-note="Best for first-time visitors who want the cleanest booking decision.">
-          <div class="ticket-top">
-            <div>
-              <div class="mini-label">Most practical</div>
-              <h3>General Admission</h3>
-            </div>
-            <div class="ticket-badge">Start Here</div>
-          </div>
-          <p class="ticket-note">Best for first-time visitors who want the cleanest booking decision.</p>
-          <ul class="ticket-list">
-            <li>Indoor and outdoor observation decks</li>
-            <li>Immersive experiences</li>
-            <li>Stratus rooftop bar access</li>
-            <li>Simple fit for most search-driven traffic</li>
+        <article class="ticket-card active" data-ticket-card data-ticket-title="General Admission" data-ticket-note="Best current fit: General Admission for the cleanest first-time booking decision.">
+          <small>Default pick</small>
+          <h3>General Admission</h3>
+          <p class="ticket-note">Lead with the version that removes the most friction for search-driven visitors.</p>
+          <ul>
+            <li>Indoor and outdoor deck access</li>
+            <li>Straightforward handoff to official ticketing</li>
+            <li>Best match for first-time Boston traffic</li>
           </ul>
         </article>
-
-        <article class="ticket-card" data-ticket-card data-ticket-name="Sips &amp; Sights Experience" data-ticket-note="Best when the visitor wants the skyline plus one ready-made celebration cue.">
-          <div class="ticket-top">
-            <div>
-              <div class="mini-label">Upgrade the mood</div>
-              <h3>Sips &amp; Sights</h3>
-            </div>
-            <div class="ticket-badge">Adult $48</div>
-          </div>
-          <p class="ticket-note">Best when the visitor wants the skyline plus one ready-made celebration cue.</p>
-          <ul class="ticket-list">
-            <li>Includes all View Experience benefits</li>
-            <li>Includes one beer, wine, or signature cocktail</li>
-            <li>Works especially well for couples and visitors meeting friends</li>
-            <li>More emotionally persuasive than a plain ticket page</li>
+        <article class="ticket-card" data-ticket-card data-ticket-title="Sips &amp; Sights" data-ticket-note="Best current fit: the skyline plus one celebratory cue for couple and evening traffic.">
+          <small>Higher emotion</small>
+          <h3>Sips &amp; Sights</h3>
+          <p class="ticket-note">Stronger for visitors who want a night-out feeling, not just a sightseeing stop.</p>
+          <ul>
+            <li>Adds an official cocktail-angle handoff</li>
+            <li>Good for couples and celebration traffic</li>
+            <li>Feels more premium, but slightly less universal</li>
           </ul>
         </article>
-
-        <article class="ticket-card" data-ticket-card data-ticket-name="Family Pack or CityPASS" data-ticket-note="Best for visitors already planning a fuller Boston day.">
-          <div class="ticket-top">
-            <div>
-              <div class="mini-label">Value angle</div>
-              <h3>Family Pack / CityPASS</h3>
-            </div>
-            <div class="ticket-badge">Bundle Logic</div>
-          </div>
-          <p class="ticket-note">Best for visitors already planning a fuller Boston day.</p>
-          <ul class="ticket-list">
-            <li>Official site promotes 20% off 4+ tickets family pack</li>
-            <li>CityPASS messaging currently says save up to 45%</li>
-            <li>Good for itinerary-minded travelers</li>
-            <li>Higher planning intent, slightly longer choice path</li>
+        <article class="ticket-card" data-ticket-card data-ticket-title="Family Pack / CityPASS" data-ticket-note="Best current fit: value-minded travelers already planning a bigger Boston day.">
+          <small>Bundle logic</small>
+          <h3>Family Pack / CityPASS</h3>
+          <p class="ticket-note">Best when the visitor already thinks in itinerary or savings language.</p>
+          <ul>
+            <li>Good for family planners and multi-stop days</li>
+            <li>Higher value story, but longer choice path</li>
+            <li>Better as a second click than a first click</li>
           </ul>
         </article>
       </div>
@@ -716,38 +715,25 @@
     <section>
       <div class="section-head">
         <div>
-          <div class="eyebrow">Best Time To Visit</div>
-          <h2>Choose the feeling first. The right ticket gets much easier.</h2>
+          <div class="eyebrow">Why Book</div>
+          <h2>Help the visitor decide in the same sequence they naturally think.</h2>
         </div>
         <p>
-          This guidance is editorial, but it is exactly the kind of framing that helps paid traffic move from "maybe"
-          to "book now."
+          The strongest paid-traffic landing pages do not dump facts at random. They answer the real purchase questions in order.
         </p>
       </div>
-
-      <div class="timing-grid">
-        <article class="section-card timing-card">
-          <strong>Late Afternoon</strong>
-          <h3>Best for first-timers</h3>
-          <p>
-            Great if you want city detail, daylight photos, and enough time to ease into the experience before heading
-            to dinner.
-          </p>
+      <div class="reasons-grid">
+        <article class="info-card">
+          <strong>Is it actually worth the stop?</strong>
+          <p>Yes, because this is not just one lookout photo. The official experience combines observation decks, interactive elements, and food-and-drink options.</p>
         </article>
-        <article class="section-card timing-card">
-          <strong>Sunset Window</strong>
-          <h3>Best for wow-factor</h3>
-          <p>
-            The strongest emotional sell for couples or special visits. You get the shift from daytime skyline to
-            evening lights in one booking.
-          </p>
+        <article class="info-card">
+          <strong>When should I go?</strong>
+          <p>Late afternoon and sunset are easiest to sell because the visitor pictures both the skyline and the city lights in one visit.</p>
         </article>
-        <article class="section-card timing-card">
-          <strong>After Dark</strong>
-          <h3>Best for city-light energy</h3>
-          <p>
-            Ideal if the skyline glow is the main goal and you want the observatory to feel like part of a night out.
-          </p>
+        <article class="info-card">
+          <strong>What kind of trip fits it?</strong>
+          <p>Short city break, family outing, date night, and “we need one memorable Boston moment” traffic are the easiest wins.</p>
         </article>
       </div>
     </section>
@@ -755,36 +741,25 @@
     <section>
       <div class="section-head">
         <div>
-          <div class="eyebrow">Who It's For</div>
-          <h2>The faster visitors recognize themselves, the faster they buy.</h2>
+          <div class="eyebrow">Fast Facts</div>
+          <h2>Put operational confidence near the CTA.</h2>
         </div>
         <p>
-          This section turns abstract attraction interest into a concrete use case, which is especially helpful for
-          paid traffic arriving cold but high-intent.
+          These blocks exist to reduce hesitation right before handoff to the merchant page.
         </p>
       </div>
-
-      <div class="persona-grid">
-        <article class="section-card persona-card">
-          <strong>Boston First-Timer</strong>
-          <h3>One clean way to orient the whole city</h3>
-          <p>
-            If someone only has a short stay, this feels like a fast payoff purchase instead of another long itinerary decision.
-          </p>
+      <div class="facts-grid">
+        <article class="info-card">
+          <strong>Hours</strong>
+          <p>Current official ticket pages show daily hours around 10:00 AM to 10:00 PM. Users should always confirm the live checkout calendar.</p>
         </article>
-        <article class="section-card persona-card">
-          <strong>Date Night</strong>
-          <h3>Already feels like a plan</h3>
-          <p>
-            Skyline, cocktail upgrade, and evening timing make it easy to move from "what should we do?" to "book it."
-          </p>
+        <article class="info-card">
+          <strong>Entrance</strong>
+          <p>The official site currently says the entrance is in Prudential Center next to center court, which helps visitors picture the arrival flow.</p>
         </article>
-        <article class="section-card persona-card">
-          <strong>Family Visit</strong>
-          <h3>Low-friction crowd-pleaser</h3>
-          <p>
-            It works for mixed ages without requiring the visitor to explain a complicated activity concept first.
-          </p>
+        <article class="info-card">
+          <strong>Booking note</strong>
+          <p>The official ticket page currently mentions a booking fee, so this landing page should simplify before users hit the fuller purchase flow.</p>
         </article>
       </div>
     </section>
@@ -793,73 +768,54 @@
       <div class="section-head">
         <div>
           <div class="eyebrow">FAQ</div>
-          <h2>Answer the hesitations before they cost the click.</h2>
+          <h2>Clear the last few objections before the click.</h2>
         </div>
         <p>
-          These answers only use currently verified official details or clearly framed editorial guidance.
+          The answers below stay close to current public official or public ticket-page messaging as of April 29, 2026.
         </p>
       </div>
-
       <div class="faq-grid">
         <div class="faq-card">
           <details open>
-            <summary>What are the current official hours?</summary>
-            <p>View Boston currently lists daily hours from 10:00 AM to 10:00 PM, with last entry at 9:15 PM.</p>
+            <summary>Who is this page best for?</summary>
+            <p>Search users looking for a Boston skyline visit, observation deck ticket, sunset attraction, or a one-stop city-view experience.</p>
           </details>
         </div>
         <div class="faq-card">
           <details>
-            <summary>Is there a booking fee?</summary>
-            <p>The official ticket pages currently state that a $3 booking fee is charged in addition to listed ticket prices.</p>
+            <summary>What should most paid traffic click first?</summary>
+            <p>General Admission remains the safest first recommendation because it makes the decision feel obvious.</p>
           </details>
         </div>
         <div class="faq-card">
           <details>
-            <summary>Where do you enter?</summary>
-            <p>The official site says the entrance is located in Prudential Center next to center court.</p>
-          </details>
-        </div>
-        <div class="faq-card">
-          <details>
-            <summary>What if I want more than one attraction?</summary>
-            <p>If the visitor is already planning multiple sightseeing stops, the official site currently promotes a Boston CityPASS option that says you can save up to 45%.</p>
-          </details>
-        </div>
-        <div class="faq-card">
-          <details>
-            <summary>Which ticket should most paid traffic click first?</summary>
-            <p>General Admission is the safest first recommendation. It keeps the decision simple and still sells a full experience.</p>
-          </details>
-        </div>
-        <div class="faq-card">
-          <details>
-            <summary>When should I use the cocktail angle?</summary>
-            <p>Use Sips &amp; Sights when the visitor wants the skyline to feel like part of a date, celebration, or evening plan rather than a pure sightseeing stop.</p>
+            <summary>When should I surface the cocktail angle?</summary>
+            <p>Use it when the traffic clearly skews couple, evening, celebration, or “what should we do tonight” intent.</p>
           </details>
         </div>
       </div>
     </section>
 
     <section>
-      <div class="cta-band">
+      <div class="closing-card">
         <div>
-          <div class="eyebrow">Final Push</div>
-          <h2 style="max-width:none;">Choose your moment, then book before the skyline becomes another tab you forget to reopen.</h2>
-          <p id="ctaSelectionNote">
-            Right now the recommended path is General Admission, because it removes the most friction for first-visit,
-            search-intent traffic.
-          </p>
+          <div class="eyebrow" style="color:#cde2ff;">Final Push</div>
+          <h2 style="max-width:none;color:#fff;">Choose the visit style now, then let the official checkout handle the date and quantity.</h2>
+          <p id="closingNote">Current recommendation: General Admission is still the highest-confidence first click for cold paid traffic.</p>
         </div>
-        <a class="button button-primary" data-aff-link href="#">See ticket options</a>
+        <a class="button button-primary" data-aff-link href="#" style="background:#fff;color:#0b4ca9;">Book View Boston</a>
       </div>
     </section>
   </main>
 
-  <div class="sticky" aria-hidden="false">
+  <div class="sticky">
     <div class="sticky-card">
-      <div class="sticky-copy">
-        <strong id="stickyOfferTitle">View Boston</strong>
-        <span id="stickyOfferNote">Best current fit: General Admission for the simplest first-time booking decision.</span>
+      <div class="sticky-info">
+        <div class="sticky-thumb"><img id="stickyThumb" alt=""></div>
+        <div class="sticky-copy">
+          <strong id="stickyOfferTitle">View Boston Observation Deck</strong>
+          <span id="stickyOfferNote">Best current fit: General Admission for the cleanest first-time booking decision.</span>
+        </div>
       </div>
       <a class="button button-primary" data-aff-link href="#">Book now</a>
     </div>
@@ -868,18 +824,61 @@
   <script>
     const AFFILIATE_URL = "https://viewboston.com/td/";
     const PRIMARY_OFFER_TITLE = "View Boston Observation Deck";
-    const SECONDARY_CTA_TEXT = "Book the skyline experience";
+    const SECONDARY_CTA_TEXT = "Book View Boston";
     const PAGE_META = {
-      hours: "Open daily 10:00 AM to 10:00 PM, last entry 9:15 PM",
-      fee: "$3 booking fee applies on current official ticket pages",
-      angle: "High-intent Boston skyline and attraction traffic"
+      hours: "Current official ticket pages show 10 AM - 10 PM style hours",
+      handoff: "This page simplifies before official checkout",
+      bestEntry: "General Admission"
+    };
+    const MEDIA = {
+      hero: {
+        src: "assets/view-boston/hero-panorama.jpg",
+        alt: "Panoramic skyline view from View Boston observation deck"
+      },
+      booking: {
+        src: "assets/view-boston/general-admission.jpg",
+        alt: "View Boston general admission image from the official ticket page"
+      },
+      sticky: {
+        src: "assets/view-boston/general-admission.jpg",
+        alt: "View Boston ticket thumbnail"
+      },
+      gallery: [
+        {
+          src: "assets/view-boston/tickets-header.jpg",
+          alt: "View Boston ticketing header imagery with skyline and observation experience"
+        },
+        {
+          src: "assets/view-boston/rooftop-lounge.jpg",
+          alt: "Visitors enjoying the elevated observation experience and rooftop atmosphere"
+        },
+        {
+          src: "assets/view-boston/family-view.jpg",
+          alt: "Family-friendly View Boston experience photography"
+        },
+        {
+          src: "assets/view-boston/city-view.jpg",
+          alt: "Boston skyline image associated with the View Boston experience"
+        }
+      ]
     };
 
-    const recommendationCopy = {
-      "General Admission": "Right now the recommended path is General Admission, because it removes the most friction for first-visit, search-intent traffic.",
-      "Sips & Sights Experience": "Right now the recommended path is Sips & Sights if your audience is shopping for a more date-night or celebration-ready version of the same view.",
-      "Family Pack or CityPASS": "Right now the recommended path is the value angle if the visitor is already planning a fuller family outing or multi-stop Boston day."
+    const imageBindings = {
+      heroImage: MEDIA.hero,
+      bookingImage: MEDIA.booking,
+      stickyThumb: MEDIA.sticky,
+      galleryOne: MEDIA.gallery[0],
+      galleryTwo: MEDIA.gallery[1],
+      galleryThree: MEDIA.gallery[2],
+      galleryFour: MEDIA.gallery[3]
     };
+
+    Object.entries(imageBindings).forEach(([id, asset]) => {
+      const img = document.getElementById(id);
+      if (!img) return;
+      img.src = asset.src;
+      img.alt = asset.alt;
+    });
 
     document.querySelectorAll("[data-aff-link]").forEach((link) => {
       link.href = AFFILIATE_URL;
@@ -892,14 +891,10 @@
 
     document.querySelectorAll("[data-ticket-card]").forEach((card) => {
       card.addEventListener("click", () => {
-        document.querySelectorAll("[data-ticket-card]").forEach((item) => item.classList.remove("active"));
+        document.querySelectorAll("[data-ticket-card]").forEach((node) => node.classList.remove("active"));
         card.classList.add("active");
-
-        const cardTitle = card.dataset.ticketName;
-        const note = card.dataset.ticketNote;
-        document.getElementById("heroSelectionNote").textContent = note;
-        document.getElementById("stickyOfferNote").textContent = note;
-        document.getElementById("ctaSelectionNote").textContent = recommendationCopy[cardTitle] || note;
+        document.getElementById("stickyOfferNote").textContent = card.dataset.ticketNote;
+        document.getElementById("closingNote").textContent = "Current recommendation: " + card.dataset.ticketNote.replace("Best current fit: ", "");
       });
     });
   </script>
